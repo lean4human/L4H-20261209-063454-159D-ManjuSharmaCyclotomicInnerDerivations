@@ -24,6 +24,30 @@
           "value": "该判据用生成元处取值的坐标判断导子在整个分圆整数环上是否为内扭导子，并给出何时只需检验各坐标是否都能被 2 或 p 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "At r = 1 only the second regime is feasible and the denominator is p. At e₁ = r−1 in the first regime the quotient root has order two. The printed oversized lattice indices are resolved by the declared column length.",
+        "correspondence": {
+          "conclusion": "Each of the first two regimes gives an adjugate biconditional and two sufficient coordinate divisibility tests. In the complement every admissible derivation is inner.",
+          "correspondence": "The rational coordinate equalities express membership in the integral lattice. Its dimension is the 2^(r−1)(p−1) defined and indexed by the authors, which resolves the twice-as-large superscripts on p. 13.",
+          "definitions": "The integral power basis gives ζ^i as the ith vector. Its coordinates give the jth column of multiplication by τ(ζ) − σ(ζ), and give the vector of D(ζ). Definition 2.1 fixes the twisted rule and the integer multiplier in innerness.",
+          "hypotheses": "Take any positive r and odd prime p, a primitive root of order 2^r p, distinct integral endomorphisms with unit residue representatives u and v, the positive difference factorization, and a linear map D satisfying the twisted Leibniz identity.",
+          "reviewer": "site-review-t0Van_j5Hxl9Lx-GBP5uwQYxXnw-uaHL7YOE4icnStI",
+          "scope": "The target represents all of Conjecture 4.2. Conjecture 4.1 asks for determinant values, and 5.1 separately asserts existence of nonzero outer classes under the first two guards and their absence in the complementary case.",
+          "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, §4.1, Conjecture 4.2, pp. 12–13. The domain and positive difference factorization are the hypotheses of Conjecture 4.1 on p. 12."
+        },
+        "dependencies": "Definition 2.1 and Lemma 2.12 explain the signs and the generator equation. Mathlib supplies the integral power basis, multiplication matrix, and classical adjugate. The target uses the assumptions shared with 4.1.",
+        "domains": "The cyclotomic field is taken over Q, the twists and derivations are over its ring of integers, the coefficients are integers, and the adjugate quotients are compared in Q.",
+        "evidence": {
+          "audit_sha256": "291d68c464853f37fc76b7761867620a8dd899a273a38891c85a4d170d361c24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13ab651d961df61d47c73503ea82724f6d5e135e05c575676f15fb5bb2816269"
+        },
+        "nonvacuity": "The three regimes occur for the unit representative pairs (1,7) modulo 12, (1,5) modulo 6, and (1,11) modulo 12, respectively. The difference of the twists is an admissible nonzero derivation in each.",
+        "preparer": "site-publication-e641d516c7ff77d536169762ab2a4a2093e3c389",
+        "reviewer": "site-review-t0Van_j5Hxl9Lx-GBP5uwQYxXnw-uaHL7YOE4icnStI",
+        "source_sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412",
+        "target_digest": "df2f448978ff1075d0c91e5482967cc425810366462bedd1bce80ce5e75eb2cb"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "e641d516c7ff77d536169762ab2a4a2093e3c389",
         "sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df2f448978ff1075d0c91e5482967cc425810366462bedd1bce80ce5e75eb2cb"
     }
   }

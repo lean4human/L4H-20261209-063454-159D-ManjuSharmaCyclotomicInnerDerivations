@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For r = 1 there are p − 1 powers in the basis. For every allowed r and p the leading first basis vector is 1.",
+      "clause": "cyclotomic-domain",
+      "conclusion": "The ring, chosen root and ordered integer basis are the same objects used to state the three cases on pp. 12–13.",
+      "definitions": "The ring is the ring of integers of K. Mathlib's integral power basis has generator hζ.toInteger and exactly φ(n) coordinates.",
+      "dependencies": "Mathlib's cyclotomic extension and integral power basis give O = Z[ζ], with the dimension verified using multiplicativity of φ.",
+      "hypotheses": "The v2 positive-natural convention gives r ≥ 1. The odd prime hypothesis excludes p = 2, and n > 0 supplies the NeZero instance.",
+      "nonvacuity": "For r = 1, p = 3 the sixth cyclotomic field is a concrete instance. Every allowed n admits a cyclotomic splitting field over Q.",
+      "quantifiers": "Section 4 and §4.1 quantify over every positive r and odd rational prime p, with K generated over Q by a primitive root of order 2^r p.",
+      "scope_and_credit": "Praveen Manju and Rajendra Kumar Sharma give this domain on p. 12 of arXiv:2412.03507v2. The prime-power family is in §4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both exponents are odd because n is even, so e₁ = 0 is infeasible. The difference is strictly between zero and n.",
+      "clause": "ordered-twists",
+      "conclusion": "The residue bounds, distinctness, and factorization agree with the hypotheses of Conjecture 4.1 used by 4.2.",
+      "definitions": "The image equalities specify the two twists on the integral generator. Their powers determine the endomorphisms on all integer linear combinations.",
+      "dependencies": "Section 4 gives the order and generator-image conventions. Commutativity makes the twisted Leibniz identity symmetric in the two twists, and negating the multiplier preserves innerness under reversal.",
+      "hypotheses": "The factor m is positive and coprime to 2 and p in the sense of the two stated nondivisibilities. The positive difference identity is written as an equation in naturals.",
+      "nonvacuity": "For n = 12, u = 1 and v = 7 are distinct unit representatives and give v − u = 2·3, with e₁ = e₂ = m = 1.",
+      "quantifiers": "Section 4 takes distinct Z-algebra endomorphisms. The inherited setup quantifies over the positive unit representatives u and v and over the valuation data of their difference.",
+      "scope_and_credit": "The increasing orientation is the positive factorization on p. 12. The determinant conclusion of Conjecture 4.1 is a separate proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero derivation satisfies the identity and is inner with γ = 0. Nonzero maps occur for any distinct twist pair by taking the difference of the twists.",
+      "clause": "derivation-and-innerness",
+      "conclusion": "Innerness asserts equality of the maps on all of O. The generator test is justified by Lemma 2.12 and the integral power basis.",
+      "definitions": "The two Lean expressions encode the same twisted Leibniz identity and the same formula γτ(x) − σ(x)γ, with γ belonging to O.",
+      "dependencies": "Definition 2.1 on p. 3 fixes the signs and order. Lemma 2.12 on p. 7 uses agreement on the powers of the integral generator.",
+      "hypotheses": "Both endomorphisms of O are unital and fix Z. The twisted identity holds on every pair of elements in the integer ring.",
+      "nonvacuity": "Taking γ = 1 gives D = τ − σ, which is integer-linear and whose two Leibniz terms add to τ(xy) − σ(xy).",
+      "quantifiers": "Definition 2.1 and Conjecture 4.2 take every Z-linear map D satisfying the displayed identity and test for one multiplier that works for every x.",
+      "scope_and_credit": "Manju and Sharma introduce the definitions and generator reduction. Conjecture 4.2 concerns innerness of a supplied derivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two lattices printed on p. 13 have superscript 2^r(p−1). The declared matrix and both coordinate ranges have length 2^(r−1)(p−1), which fixes the lattice dimension.",
+      "clause": "adjugate-column",
+      "conclusion": "The existential Fin-indexed witness is exactly membership of the rational column in the integer lattice determined on p. 12.",
+      "definitions": "Algebra.leftMulMatrix has jth column representing multiplication of the jth basis vector by τ(ζ) − σ(ζ). Its classical adjugate acts on the coefficient column.",
+      "dependencies": "The integral power basis supplies representable coordinates and the matrix action. The equation D(ζ) = γ(τ(ζ) − σ(ζ)) translates to AX = C.",
+      "hypotheses": "The matrix and C are over Z, and the test embeds their entries into Q before multiplying by the inverse of the given positive denominator.",
+      "nonvacuity": "For n = 6 the adjugate acts on columns of length two. Section 4 forms AX = C in precisely this column space.",
+      "quantifiers": "The coefficient column ranges over all φ(n) coordinates of D(ζ). The test requires one integer column with a rational equality at every index.",
+      "scope_and_credit": "The dimension choice is stated in the frozen source note and justified by the authors' definition of A and C. Both printed denominators are carried over verbatim in mathematical value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case is empty at r = 1. At e₁ = r−1 the quotient root ζ^(v−u) has order two, and the same denominator formula still applies.",
+      "clause": "two-primary",
+      "conclusion": "The target contains the biconditional and two implications, one for division by 2^(2^e₁(p−1)) and the other for division by 2.",
+      "definitions": "The test uses the natural denominator 2^(2^e₁(p−1)), cast to Q. The divisibility assertions are over Z and range over every coordinate.",
+      "dependencies": "The order of ζ^(v−u) is 2^(r−e₁) in this case. Its cyclotomic polynomial has value 2 at one, and the norm exponent is 2^e₁(p−1).",
+      "hypotheses": "Both sufficient assertions are under the first case guard. The coefficients may be any integers arising from the given derivation.",
+      "nonvacuity": "The pair (u,v) = (1,7) at n = 12 realizes this guard. The zero map and the difference of the two twists give admissible derivations.",
+      "quantifiers": "For every admissible D and pair of twists, the first implication activates when 1 ≤ e₁ ≤ r−1 and e₂ ≥ 1, exactly as on p. 13.",
+      "scope_and_credit": "This is the whole of Manju–Sharma Conjecture 4.2(i), including the stronger sufficient criterion by 2. The lattice dimension follows the matrix definition on p. 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the denominator is p and the sufficient assertions agree. For r greater than one the smaller divisor p still suffices.",
+      "clause": "p-primary",
+      "conclusion": "The target contains the biconditional and separate sufficiency of divisibility by p^(2^(r−1)) and by p.",
+      "definitions": "The test uses the natural denominator p^(2^(r−1)), cast to Q. The statements use ordinary integer divisibility on the same coordinate column.",
+      "dependencies": "The order of ζ^(v−u) is p. The norm through Q(ζ^(v−u)) has degree factor 2^(r−1), while Φ_p(1) = p.",
+      "hypotheses": "Both sufficient assertions are under the second case guard and quantify over the full set of coordinates of D(ζ).",
+      "nonvacuity": "The case occurs at n = 6 with u = 1 and v = 5, where v − u = 4 and e₁ = 2. It also occurs at e₁ = r, for example at n = 12 and (u,v) = (1,5).",
+      "quantifiers": "For every admissible D and pair of twists, the second implication activates when e₁ ≥ r and e₂ = 0, exactly as on p. 13.",
+      "scope_and_credit": "This is the whole of Manju–Sharma Conjecture 4.2(ii). Conjecture 4.4 uses a different conductor family and a different denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The feasible complement has e₂ = 0 and 1 ≤ e₁ < r. If e₁ ≥ r and e₂ ≥ 1, then n divides the positive difference below n.",
+      "clause": "remaining-case",
+      "conclusion": "Section 4.1 clause (iii) asserts innerness outright when both guards fail, with no divisibility assumption on any coefficient.",
+      "definitions": "The complement of the union of two guards is expressed by assuming the negation of each. The resulting innerness predicate is unchanged.",
+      "dependencies": "The quotient root has mixed order 2^(r−e₁)p here. The value of its cyclotomic polynomial at one is 1, so the determinant has absolute value 1.",
+      "hypotheses": "All ambient hypotheses on the field, integer ring, twists, exponent factorization and twisted Leibniz identity continue to apply.",
+      "nonvacuity": "The pair (u,v) = (1,11) at n = 12 realizes this case with e₁ = 1, e₂ = 0 and m = 5.",
+      "quantifiers": "The final implication applies to each derivation for each admissible instance outside the first and second cases of the conjecture.",
+      "scope_and_credit": "Clause 4.2(iii) coincides mathematically with the separate nonexistence consequence 5.1(iii), using the quotient by inner derivations. The present target includes all of 4.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13ab651d961df61d47c73503ea82724f6d5e135e05c575676f15fb5bb2816269",
+  "repository": "lean4human/L4H-20261209-063454-159D-ManjuSharmaCyclotomicInnerDerivations",
+  "reviewer_operation": "site-review-t0Van_j5Hxl9Lx-GBP5uwQYxXnw-uaHL7YOE4icnStI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The title page of arXiv:2412.03507v2 (9 April 2026) credits Praveen Manju and Rajendra Kumar Sharma. Definition 2.1 on p. 3 specifies D(xy) = D(x)τ(y) + σ(x)D(y) and innerness with a single integral γ. Lemma 2.12 on p. 7 relates that condition to the equation at ζ. Section 4 on p. 12 defines A as multiplication by the difference of the root images and C as the vector of D(ζ), both with φ(n) coordinates along each column. The hypotheses of 4.1 specify n, the unit exponents and the positive difference factorization. The frozen Lean target carries each hypothesis and each conclusion of 4.2(i)–(iii), including all four sufficient implications in (i) and (ii). The doubled lattice dimension printed in (i) and (ii) conflicts with the declared matrix and the explicit coordinate ranges. Both tests use the declared column dimension φ(2^r p) = 2^(r−1)(p−1), as the frozen manuscript states. The review preserves the two denominators and the scope of the authors' reported finite SageMath evidence. The determinant conjecture 4.1, prime-power conjectures 4.3, 4.4 and 5.2, and the outer-class assertions of 5.1 appear separately in this version.",
+  "source_digest": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412",
+  "target_id": "proposition"
+}
