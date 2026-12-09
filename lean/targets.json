@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-063454-159D-ManjuSharmaCyclotomicInnerDerivations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be the integer matrix for multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered basis above, with its $j$th column given by the coordinates of $(\\tau(\\zeta)-\\sigma(\\zeta))\\zeta^j$. Write $D(\\zeta)=\\sum_{i=0}^{N-1}c_i\\zeta^i$ and let $C=(c_i)_{0\\le i<N}$ be the coordinate column. Let $\\operatorname{Adj}(A)$ be the classical adjugate. The conjecture asserts all three cases for every such $D$.\n\n1. If $1\\le e_1\\le r-1$ and $e_2\\ge1$, put $d_2=2^{2^{e_1}(p-1)}$. Then $D$ is inner if and only if $d_2^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_2\\mid c_i$ for every $i$ and $2\\mid c_i$ for every $i$ suffices for innerness.\n2. If $e_1\\ge r$ and $e_2=0$, put $d_p=p^{2^{r-1}}$. Then $D$ is inner if and only if $d_p^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_p\\mid c_i$ for every $i$ and $p\\mid c_i$ for every $i$ suffices for innerness.\n3. In every other case, $D$ is inner.",
+          "title": "Manju–Sharma Conjecture 4.2 on inner twisted derivations of cyclotomic integer rings",
+          "value": "The criterion uses the coordinates of a single generator value to decide innerness over the full cyclotomic integer ring and identifies when divisibility by 2 or p already suffices."
+        },
+        "zh": {
+          "statement": "在上述有序基中，设 $A$ 为乘以 $\\tau(\\zeta)-\\sigma(\\zeta)$ 的整数矩阵，第 $j$ 列由 $(\\tau(\\zeta)-\\sigma(\\zeta))\\zeta^j$ 的坐标给出。写 $D(\\zeta)=\\sum_{i=0}^{N-1}c_i\\zeta^i$，以 $C=(c_i)_{0\\le i<N}$ 表示坐标列，并以 $\\operatorname{Adj}(A)$ 表示 $A$ 的伴随矩阵。猜想断言，对每个这样的 $D$，下列三项均成立。\n\n1. 若 $1\\le e_1\\le r-1$ 且 $e_2\\ge1$，令 $d_2=2^{2^{e_1}(p-1)}$。则 $D$ 为内扭导子当且仅当 $d_2^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$。若对每个 $i$ 都有 $d_2\\mid c_i$，则 $D$ 为内扭导子。若对每个 $i$ 都有 $2\\mid c_i$，也有同样结论。\n2. 若 $e_1\\ge r$ 且 $e_2=0$，令 $d_p=p^{2^{r-1}}$。则 $D$ 为内扭导子当且仅当 $d_p^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$。若对每个 $i$ 都有 $d_p\\mid c_i$，则 $D$ 为内扭导子。若对每个 $i$ 都有 $p\\mid c_i$，也有同样结论。\n3. 在其余所有情形中，$D$ 都是内扭导子。",
+          "title": "Manju–Sharma 猜想 4.2：分圆整数环上内扭导子的判据",
+          "value": "该判据用生成元处取值的坐标判断导子在整个分圆整数环上是否为内扭导子，并给出何时只需检验各坐标是否都能被 2 或 p 整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "arXiv:2412.03507v2, §4.1, Conjecture 4.2 (pp. 12–13), with the hypotheses of 4.1 (p. 12). See Definition 2.1 (p. 3) and Lemma 2.12 (p. 7).",
+        "path": "README.md",
+        "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed the criterion. Their Lemma 2.12 reduces innerness to solving the equation at the generator over the integer ring. They report SageMath checks for nine pairs (r,p) on p. 13.",
+        "revision": "e641d516c7ff77d536169762ab2a4a2093e3c389",
+        "sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412"
+      },
+      "state": "preparing",
+      "target_digest": "df2f448978ff1075d0c91e5482967cc425810366462bedd1bce80ce5e75eb2cb"
+    }
+  }
 }
