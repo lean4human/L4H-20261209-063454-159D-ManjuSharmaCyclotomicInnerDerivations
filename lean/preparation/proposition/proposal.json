@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n=2^r p$, where $r\\ge 1$ and $p$ is an odd prime. Let $\\zeta$ be a primitive $n$th root of unity, $K=\\mathbb Q(\\zeta)$ and $O=\\mathcal O_K=\\mathbb Z[\\zeta]$. Put $N=\\varphi(n)=2^{r-1}(p-1)$ and use the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$ of $O$.",
+      "id": "cyclotomic-domain",
+      "lean_fragment": "  ∀ (r p : ℕ), 0 < r → p.Prime → Odd p →\n  let n := 2 ^ r * p\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]\n    [NeZero n] (ζ : K) (hζ : IsPrimitiveRoot ζ n),\n  let O := NumberField.RingOfIntegers K\n  let z := hζ.toInteger\n  let pb := hζ.integralPowerBasis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma,\\tau:O\\to O$ be distinct unital $\\mathbb Z$-algebra endomorphisms with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$, where $1\\le u,v<n$ and both exponents are coprime to $n$. Suppose $v-u=2^{e_1}p^{e_2}m$ with $e_1,e_2\\ge 0$, $m>0$, $2\\nmid m$ and $p\\nmid m$.",
+      "id": "ordered-twists",
+      "lean_fragment": "  ∀ (σ τ : O →ₐ[ℤ] O), σ ≠ τ →\n  ∀ (u v e₁ e₂ m : ℕ),\n    0 < u → 0 < v → u < n → v < n → Nat.Coprime u n → Nat.Coprime v n →\n    σ z = z ^ u → τ z = z ^ v → 0 < m → (¬ 2 ∣ m) → (¬ p ∣ m) →\n    v = u + 2 ^ e₁ * p ^ e₂ * m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D:O\\to O$ be $\\mathbb Z$-linear and suppose $D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)$ for all $x,y\\in O$. Call $D$ inner if there exists $\\gamma\\in O$ such that $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for all $x\\in O$.",
+      "id": "derivation-and-innerness",
+      "lean_fragment": "  ∀ (D : O →ₗ[ℤ] O), (∀ x y, D (x * y) = D x * τ y + σ x * D y) →\n  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  let C := pb.basis.repr (D z)\n  let inner := ∃ γ : O, ∀ x : O, D x = γ * τ x - σ x * γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be the integer matrix for multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered basis above, with its $j$th column given by the coordinates of $(\\tau(\\zeta)-\\sigma(\\zeta))\\zeta^j$. Write $D(\\zeta)=\\sum_{i=0}^{N-1}c_i\\zeta^i$ and let $C=(c_i)_{0\\le i<N}$ be the coordinate column. Let $\\operatorname{Adj}(A)$ be the classical adjugate. The conjecture asserts all three cases for every such $D$.",
+      "id": "adjugate-column",
+      "lean_fragment": "  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  let C := pb.basis.repr (D z)\n  let inner := ∃ γ : O, ∀ x : O, D x = γ * τ x - σ x * γ\n  let integralTest := fun (d : ℕ) => ∃ X : Fin pb.dim → ℤ, ∀ i,\n    (d : ℚ)⁻¹ *\n      Matrix.mulVec (A.adjugate.map (Int.castRingHom ℚ)) (fun j => (C j : ℚ)) i =\n        (X i : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. If $1\\le e_1\\le r-1$ and $e_2\\ge1$, put $d_2=2^{2^{e_1}(p-1)}$. Then $D$ is inner if and only if $d_2^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_2\\mid c_i$ for every $i$ and $2\\mid c_i$ for every $i$ suffices for innerness.",
+      "id": "two-primary",
+      "lean_fragment": "  let twoCase := 1 ≤ e₁ ∧ e₁ ≤ r - 1 ∧ 1 ≤ e₂\n  let primeCase := r ≤ e₁ ∧ e₂ = 0\n  (twoCase →\n    (inner ↔ integralTest (2 ^ (2 ^ e₁ * (p - 1)))) ∧\n    ((∀ i, (2 : ℤ) ^ (2 ^ e₁ * (p - 1)) ∣ C i) → inner) ∧\n    ((∀ i, (2 : ℤ) ∣ C i) → inner)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $e_1\\ge r$ and $e_2=0$, put $d_p=p^{2^{r-1}}$. Then $D$ is inner if and only if $d_p^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_p\\mid c_i$ for every $i$ and $p\\mid c_i$ for every $i$ suffices for innerness.",
+      "id": "p-primary",
+      "lean_fragment": "  let primeCase := r ≤ e₁ ∧ e₂ = 0\n  (twoCase →\n    (inner ↔ integralTest (2 ^ (2 ^ e₁ * (p - 1)))) ∧\n    ((∀ i, (2 : ℤ) ^ (2 ^ e₁ * (p - 1)) ∣ C i) → inner) ∧\n    ((∀ i, (2 : ℤ) ∣ C i) → inner)) ∧\n  (primeCase →\n    (inner ↔ integralTest (p ^ (2 ^ (r - 1)))) ∧\n    ((∀ i, (p : ℤ) ^ (2 ^ (r - 1)) ∣ C i) → inner) ∧\n    ((∀ i, (p : ℤ) ∣ C i) → inner)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. In every other case, $D$ is inner.",
+      "id": "remaining-case",
+      "lean_fragment": "  (¬ twoCase → ¬ primeCase → inner)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e641d516c7ff77d536169762ab2a4a2093e3c389",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the two exact denominator tests, both divisibility implications in each case, and universal innerness in the remaining case.",
+      "credit": "Praveen Manju and Rajendra Kumar Sharma formulated Conjecture 4.2 in arXiv:2412.03507v2 and gave the generator reduction in Lemma 2.12. They report finite SageMath checks on p. 13.",
+      "motivation": "The conjecture makes membership in the inner twisted derivations testable from the coordinates of a single generator value.",
+      "statement": "Let $A$ be the integer matrix for multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ in the ordered basis above, with its $j$th column given by the coordinates of $(\\tau(\\zeta)-\\sigma(\\zeta))\\zeta^j$. Write $D(\\zeta)=\\sum_{i=0}^{N-1}c_i\\zeta^i$ and let $C=(c_i)_{0\\le i<N}$ be the coordinate column. Let $\\operatorname{Adj}(A)$ be the classical adjugate. The conjecture asserts all three cases for every such $D$.\n\n1. If $1\\le e_1\\le r-1$ and $e_2\\ge1$, put $d_2=2^{2^{e_1}(p-1)}$. Then $D$ is inner if and only if $d_2^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_2\\mid c_i$ for every $i$ and $2\\mid c_i$ for every $i$ suffices for innerness.\n2. If $e_1\\ge r$ and $e_2=0$, put $d_p=p^{2^{r-1}}$. Then $D$ is inner if and only if $d_p^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$. Each of the conditions $d_p\\mid c_i$ for every $i$ and $p\\mid c_i$ for every $i$ suffices for innerness.\n3. In every other case, $D$ is inner.",
+      "title": "Manju–Sharma Conjecture 4.2 on inner twisted derivations of cyclotomic integer rings"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留两种伴随矩阵判据及各自两条整除充分条件，并断言其余情形中的导子均为内扭导子。",
+      "credit": "Praveen Manju 与 Rajendra Kumar Sharma 在固定论文版本提出猜想 4.2。引理 2.12 给出生成元判据，第 13 页报告有限 SageMath 核验。",
+      "motivation": "猜想通过一个整基生成元的导子取值判定整个分圆整数环上的内扭性。",
+      "statement": "在上述有序基中，设 $A$ 为乘以 $\\tau(\\zeta)-\\sigma(\\zeta)$ 的整数矩阵，第 $j$ 列由 $(\\tau(\\zeta)-\\sigma(\\zeta))\\zeta^j$ 的坐标给出。写 $D(\\zeta)=\\sum_{i=0}^{N-1}c_i\\zeta^i$，以 $C=(c_i)_{0\\le i<N}$ 表示坐标列，并以 $\\operatorname{Adj}(A)$ 表示 $A$ 的伴随矩阵。猜想断言，对每个这样的 $D$，下列三项均成立。\n\n1. 若 $1\\le e_1\\le r-1$ 且 $e_2\\ge1$，令 $d_2=2^{2^{e_1}(p-1)}$。则 $D$ 为内扭导子当且仅当 $d_2^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$。若对每个 $i$ 都有 $d_2\\mid c_i$，则 $D$ 为内扭导子。若对每个 $i$ 都有 $2\\mid c_i$，也有同样结论。\n2. 若 $e_1\\ge r$ 且 $e_2=0$，令 $d_p=p^{2^{r-1}}$。则 $D$ 为内扭导子当且仅当 $d_p^{-1}\\operatorname{Adj}(A)C\\in\\mathbb Z^N$。若对每个 $i$ 都有 $d_p\\mid c_i$，则 $D$ 为内扭导子。若对每个 $i$ 都有 $p\\mid c_i$，也有同样结论。\n3. 在其余所有情形中，$D$ 都是内扭导子。",
+      "title": "Manju–Sharma 猜想 4.2：分圆整数环上内扭导子的判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-063454-159D-ManjuSharmaCyclotomicInnerDerivations",
+  "review_scope": {
+    "boundary_cases": "At r = 1 only the second regime is feasible and the denominator is p. At e₁ = r−1 in the first regime the quotient root has order two. The printed oversized lattice indices are resolved by the declared column length.",
+    "correspondence": {
+      "conclusion": "Each of the first two regimes gives an adjugate biconditional and two sufficient coordinate divisibility tests. In the complement every admissible derivation is inner.",
+      "correspondence": "The rational coordinate equalities express membership in the integral lattice. Its dimension is the 2^(r−1)(p−1) defined and indexed by the authors, which resolves the twice-as-large superscripts on p. 13.",
+      "definitions": "The integral power basis gives ζ^i as the ith vector. Its coordinates give the jth column of multiplication by τ(ζ) − σ(ζ), and give the vector of D(ζ). Definition 2.1 fixes the twisted rule and the integer multiplier in innerness.",
+      "hypotheses": "Take any positive r and odd prime p, a primitive root of order 2^r p, distinct integral endomorphisms with unit residue representatives u and v, the positive difference factorization, and a linear map D satisfying the twisted Leibniz identity.",
+      "reviewer": "site-review-t0Van_j5Hxl9Lx-GBP5uwQYxXnw-uaHL7YOE4icnStI",
+      "scope": "The target represents all of Conjecture 4.2. Conjecture 4.1 asks for determinant values, and 5.1 separately asserts existence of nonzero outer classes under the first two guards and their absence in the complementary case.",
+      "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, §4.1, Conjecture 4.2, pp. 12–13. The domain and positive difference factorization are the hypotheses of Conjecture 4.1 on p. 12."
+    },
+    "dependencies": "Definition 2.1 and Lemma 2.12 explain the signs and the generator equation. Mathlib supplies the integral power basis, multiplication matrix, and classical adjugate. The target uses the assumptions shared with 4.1.",
+    "domains": "The cyclotomic field is taken over Q, the twists and derivations are over its ring of integers, the coefficients are integers, and the adjugate quotients are compared in Q.",
+    "nonvacuity": "The three regimes occur for the unit representative pairs (1,7) modulo 12, (1,5) modulo 6, and (1,11) modulo 12, respectively. The difference of the twists is an admissible nonzero derivation in each.",
+    "preparer": "site-publication-e641d516c7ff77d536169762ab2a4a2093e3c389",
+    "reviewer": "site-review-t0Van_j5Hxl9Lx-GBP5uwQYxXnw-uaHL7YOE4icnStI",
+    "source_sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412",
+    "target_digest": "df2f448978ff1075d0c91e5482967cc425810366462bedd1bce80ce5e75eb2cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Praveen Manju",
+      "Rajendra Kumar Sharma"
+    ],
+    "locator": "arXiv:2412.03507v2, §4.1, Conjecture 4.2 (pp. 12–13), with the hypotheses of 4.1 (p. 12). See Definition 2.1 (p. 3) and Lemma 2.12 (p. 7).",
+    "path": "README.md",
+    "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed the criterion. Their Lemma 2.12 reduces innerness to solving the equation at the generator over the integer ring. They report SageMath checks for nine pairs (r,p) on p. 13.",
+    "revision": "e641d516c7ff77d536169762ab2a4a2093e3c389",
+    "sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412"
+  },
+  "source_digest": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412",
+  "sources": {
+    "README.md": {
+      "sha256": "be394f1c70f4dc17d1aeae05dc76557c6e884160823c442571fe4852396b1412"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic\nimport Mathlib.LinearAlgebra.Matrix.Adjugate\nimport Mathlib.LinearAlgebra.Matrix.ToLin\n\n/-- Manju–Sharma, arXiv:2412.03507v2, Conjecture 4.2 under the hypotheses of 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r p : ℕ), 0 < r → p.Prime → Odd p →\n  let n := 2 ^ r * p\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]\n    [NeZero n] (ζ : K) (hζ : IsPrimitiveRoot ζ n),\n  let O := NumberField.RingOfIntegers K\n  let z := hζ.toInteger\n  let pb := hζ.integralPowerBasis\n  ∀ (σ τ : O →ₐ[ℤ] O), σ ≠ τ →\n  ∀ (u v e₁ e₂ m : ℕ),\n    0 < u → 0 < v → u < n → v < n → Nat.Coprime u n → Nat.Coprime v n →\n    σ z = z ^ u → τ z = z ^ v → 0 < m → (¬ 2 ∣ m) → (¬ p ∣ m) →\n    v = u + 2 ^ e₁ * p ^ e₂ * m →\n  ∀ (D : O →ₗ[ℤ] O), (∀ x y, D (x * y) = D x * τ y + σ x * D y) →\n  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  let C := pb.basis.repr (D z)\n  let inner := ∃ γ : O, ∀ x : O, D x = γ * τ x - σ x * γ\n  let integralTest := fun (d : ℕ) => ∃ X : Fin pb.dim → ℤ, ∀ i,\n    (d : ℚ)⁻¹ *\n      Matrix.mulVec (A.adjugate.map (Int.castRingHom ℚ)) (fun j => (C j : ℚ)) i =\n        (X i : ℚ)\n  let twoCase := 1 ≤ e₁ ∧ e₁ ≤ r - 1 ∧ 1 ≤ e₂\n  let primeCase := r ≤ e₁ ∧ e₂ = 0\n  (twoCase →\n    (inner ↔ integralTest (2 ^ (2 ^ e₁ * (p - 1)))) ∧\n    ((∀ i, (2 : ℤ) ^ (2 ^ e₁ * (p - 1)) ∣ C i) → inner) ∧\n    ((∀ i, (2 : ℤ) ∣ C i) → inner)) ∧\n  (primeCase →\n    (inner ↔ integralTest (p ^ (2 ^ (r - 1)))) ∧\n    ((∀ i, (p : ℤ) ^ (2 ^ (r - 1)) ∣ C i) → inner) ∧\n    ((∀ i, (p : ℤ) ∣ C i) → inner)) ∧\n  (¬ twoCase → ¬ primeCase → inner)\n",
+    "state": "preparing",
+    "target_digest": "df2f448978ff1075d0c91e5482967cc425810366462bedd1bce80ce5e75eb2cb"
+  },
+  "target_id": "proposition"
+}
